@@ -2,17 +2,33 @@
 
 **Systems Administrator, Linux and Windows** · infrastructure as code · virtualization · network security
 
-I am the only sysadmin behind a hosting production that runs 24/7. Everything I manage lives in Git and gets monitored. I do not trust a backup until I have restored it.
+I work on an Indra project for the banking sector, on Active Directory Tier 0. I automate what I administer, and I do not trust a backup until I have restored it.
 
-## What I run
+## What I do now
 
-* More than 20 containerized services on one host, each with its own CPU and memory limits and automatic restarts, so one runaway service cannot drag down the rest (Docker, Nginx).
-* Administration happens off the internet. The only way in is a WireGuard tunnel that ends at the router, and intrusion attempts get blocked without anyone touching a thing (MikroTik RouterOS, CrowdSec, nftables).
-* The production database has a recovery time of 10 minutes. I know because I restore it every month in an isolated environment, following a written procedure (PostgreSQL).
-* Failures raise an alert in under a minute and services recover on their own (Prometheus, Alertmanager, systemd).
-* The whole stack rebuilds from scratch in about 15 minutes with Ansible, Bash and Git. That is how it moved to a new dedicated server without a single client noticing.
+* I coordinate critical changes to Active Directory Tier 0, from the change request to the overnight window, and validate health and replication before and after with PowerShell.
+* After each round of patching I check that the privileged access platform is still fully working (CyberArk).
+* I manage the vulnerability cycle, from security bulletins to remediation (Qualys).
+* I administer hybrid identities across Active Directory and Entra ID.
 
-Before this I ran systems and networks for a university dental clinic group with 90 sites in 27 countries. I migrated 20 physical servers to 25 virtual machines across VMware and Proxmox clusters in high availability. The clinical data backups were immutable and restore tested, and they passed a GDPR audit. Monitoring ran on Zabbix and Grafana for 10 clinics and around 300 users. I also cut more than 5,000 euros a year in Microsoft 365 licensing after auditing with PowerShell what each seat really used.
+## Before this
+
+**Meridia Softworks, hosting provider.** I was the only technical lead of a 24/7 production.
+
+* The whole stack rebuilds from scratch in 15 minutes with Ansible, Bash and Git. That let me move production to a dedicated server without clients noticing, and cut infrastructure costs by 80% (2,400 euros a year).
+* More than 20 containerized services, each with its own CPU and memory limits and automatic restarts (Docker, Nginx).
+* Administration happened off the internet, through a WireGuard tunnel that ended at the router, with intrusion attempts blocked automatically (MikroTik RouterOS, CrowdSec, nftables).
+* The production database had a recovery time of 10 minutes, checked every month with a full restore (PostgreSQL).
+* Failures were detected in under 60 seconds and services recovered on their own (Prometheus, Alertmanager, systemd).
+
+**PgO UCAM Group and Clínicas DEA, 12 clinics and 2,000 users.**
+
+* I migrated 50 physical servers to 140 virtual machines in high availability on VMware vSphere.
+* I hardened Active Directory with LAPS, tiered admin accounts and Conditional Access in Entra ID.
+* I segmented more than 1,800 devices into 12 VLANs with IPSec tunnels between sites, and handled patching with SCCM and WSUS.
+* I set up immutable Veeam backups over 50 TB of clinical records for the GDPR audit, taking recovery time from 24 hours to under 2.
+* Zabbix and Grafana, tied into ServiceNow, detected critical outages in under 3 minutes.
+* I saved 15,000 euros a year in Microsoft 365 by auditing licence use with PowerShell.
 
 ## Projects
 
@@ -20,7 +36,7 @@ Before this I ran systems and networks for a university dental clinic group with
 * [activedirectory-lab](https://github.com/yosefnaabid/activedirectory-lab) is a Windows Server domain built from PowerShell alone and hardened with the CIS Benchmark. It covers DHCP, GPOs, user lifecycle fed from CSV files, and a RHEL node joined to the domain behind a Squid proxy. Pester tests and PSScriptAnalyzer run in CI.
 * [proxmox-backup-lab](https://github.com/yosefnaabid/proxmox-backup-lab) automates backup and disaster recovery on Proxmox VE with Ansible, end to end, and verifies it with real restores.
 * [zabbix-lab](https://github.com/yosefnaabid/zabbix-lab) builds Zabbix 6 monitoring on Debian 12 from code. Server, agent, hosts, triggers and alerting all get registered through the API.
-* [yosefnaabid.com](https://yosefnaabid.com) is my site and CV. I host it myself on Azure.
+* [yosefnaabid.com](https://yosefnaabid.com) is my site. I host it myself on Azure.
 
 ## Stack
 
@@ -61,9 +77,9 @@ Before this I ran systems and networks for a university dental clinic group with
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Veeam](https://img.shields.io/badge/Veeam-00B336)
 
-On top of those I also work with Hyper-V, Sophos XGS, SELinux, Alertmanager, Active Directory (GPO, LDAP), Entra ID, VLANs, DHCP, DNS, Git, pytest and Pester.
+On top of those I also work with Hyper-V, Sophos XGS, SELinux, Alertmanager, Active Directory (GPO, LAPS, Tiering), Entra ID, Microsoft 365, CyberArk, Qualys, SCCM, WSUS, IPSec, VLANs, DHCP, DNS, Git, pytest and Pester.
 
-I hold the CCNA 200-301, Azure AZ-104, ITIL Foundation and Google Cybersecurity certifications, and I am preparing CompTIA Security+.
+I hold the CCNA 200-301, Azure AZ-104, ITIL Foundation and Google Cybersecurity certifications.
 
 Spanish is my first language. I work in English as well (B2, Cambridge certified).
 
